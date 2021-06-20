@@ -1,4 +1,4 @@
-GitHub does not allows building a bottle for M1 chips yet, so Macaulay2 bust be built from source:
+GitHub does not allows building a bottle for M1 chips yet, so Macaulay2 must be built from source:
 ```
 brew tap macaulay2/tap
 brew install $(brew deps --1 --include-build macaulay2/tap/M2)
