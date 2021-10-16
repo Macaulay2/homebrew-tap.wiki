@@ -11,6 +11,9 @@ cmake -GNinja -S M2/M2 -B M2/M2/BUILD/build \
       -DCMAKE_PREFIX_PATH=$paths \
       -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_INSTALL_PREFIX=/usr
+
+cd M2/M2/BUILD/build
+ninja
 ```
 
 Possibly relevant issues:
