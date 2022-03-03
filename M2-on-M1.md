@@ -16,6 +16,18 @@ cd M2/M2/BUILD/build
 ninja
 ```
 
+### Alternative: build with `--head`
+
+
+If you are having issues with slow builds or errors while generating the documentation, you can instead try building the development version of Macaulay2 with:
+```
+brew install macaulay2 --HEAD
+```
+then installing the package documentation files with:
+```
+brew install macaulay2-common
+```
+
 Possibly relevant issues:
 - [#67](https://github.com/Macaulay2/homebrew-tap/issues/67)
 - [#69](https://github.com/Macaulay2/homebrew-tap/issues/69)
