@@ -1,3 +1,5 @@
+### Building M2 from git repository
+
 GitHub does not allows building a bottle for M1 chips yet, so Macaulay2 must be built from source:
 ```
 brew tap macaulay2/tap
@@ -16,7 +18,7 @@ cd M2/M2/BUILD/build
 ninja
 ```
 
-### Alternative: build with `--head`
+### Building M2 bottle with `--head`
 
 
 If you are having issues with slow builds or errors while generating the documentation, you can instead try building the development version of Macaulay2 with:
