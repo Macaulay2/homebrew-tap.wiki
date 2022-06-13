@@ -1,3 +1,15 @@
+### Building M2 bottle with `--head`
+
+
+If you are having issues with slow builds or errors while generating the documentation, you can instead try building the development version of Macaulay2 with:
+```
+brew install macaulay2 --HEAD
+```
+then installing the package documentation files with:
+```
+brew install macaulay2-common
+```
+
 ### Building M2 from git repository
 
 GitHub does not allows building a bottle for M1 chips yet, so Macaulay2 must be built from source:
@@ -16,18 +28,6 @@ cmake -GNinja -S M2/M2 -B M2/M2/BUILD/build \
 
 cd M2/M2/BUILD/build
 ninja
-```
-
-### Building M2 bottle with `--head`
-
-
-If you are having issues with slow builds or errors while generating the documentation, you can instead try building the development version of Macaulay2 with:
-```
-brew install macaulay2 --HEAD
-```
-then installing the package documentation files with:
-```
-brew install macaulay2-common
 ```
 
 Possibly relevant issues:
