@@ -1,7 +1,10 @@
+### Bottling M2 for M1
+
+GitHub does not support building bottles for `arm64` architecture yet, so Macaulay2 bottles for M1 must be built by volunteers and uploaded manually. See [[Bottling M2 for Homebrew]] for a guide.
+
 ### Building M2 bottle with `--head`
 
-
-If you are having issues with slow builds or errors while generating the documentation, you can instead try building the development version of Macaulay2 with:
+If you are having issues with slow brew builds from source or errors while generating the documentation, you can instead try building the upstream version of Macaulay2 with:
 ```
 brew install macaulay2 --HEAD
 ```
@@ -12,7 +15,7 @@ brew install macaulay2-common
 
 ### Building M2 from git repository
 
-GitHub does not allows building a bottle for M1 chips yet, so Macaulay2 must be built from source:
+You can also use brew to build the dependencies when compiling Macaulay2 from source.
 ```
 brew tap macaulay2/tap
 brew install $(brew deps --1 --include-build macaulay2/tap/M2)
