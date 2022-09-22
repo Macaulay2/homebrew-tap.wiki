@@ -8,6 +8,8 @@ brew install --build-bottle PROGRAM
 brew bottle PROGRAM
 ```
 
+Also see: #142
+
 ### Bottling all libraries
 
 To make the bottle available for use by others, it needs to be uploaded in a repository and linked to inside the corresponding formula.
