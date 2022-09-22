@@ -8,7 +8,7 @@ brew install --build-bottle PROGRAM
 brew bottle PROGRAM
 ```
 
-Also see: #142
+Also see: [142](https://github.com/Macaulay2/homebrew-tap/issues/142)
 
 ### Bottling all libraries
 
