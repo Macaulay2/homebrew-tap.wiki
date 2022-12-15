@@ -1,4 +1,4 @@
-### Bottling an individual package
+### Bottling an individual formula
 
 You can build and bottle a package with the following commands:
 
