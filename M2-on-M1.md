@@ -1,6 +1,6 @@
 ### Bottling M2 for M1
 
-GitHub does not support building bottles for `arm64` architecture yet, so Macaulay2 bottles for M1 must be built by volunteers and uploaded manually. See [[Bottling M2 for Homebrew]] for a guide.
+GitHub does not support building bottles for `arm64` architecture yet, so Macaulay2 bottles for M1 must be built by volunteers and uploaded manually. See [[Bottling M2]] for a guide.
 
 ### Building M2 bottle with `--head`
 
