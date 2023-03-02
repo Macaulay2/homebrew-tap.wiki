@@ -8,20 +8,6 @@ brew install --build-bottle M2
 ```
 If that succeeds, please comment [here](https://github.com/Macaulay2/homebrew-tap/issues/174) that this worked for you.
 
-```
-./gfan--0.6.2_10.arm64_ventura.bottle.tar.gz
-  bottle do
-    sha256 cellar: :any, arm64_ventura: "9beaf48e587b697d3430a462335839d7d3d31523fe51c2e079f68a5c5d0a5e6c"
-  end
-deepthought@infra04-wg396 ~ % brew bottle --no-rebuild M2  
-==> Bottling macaulay2--1.21_2.arm64_ventura.bottle.tar.gz...
-==> Detecting if macaulay2--1.21_2.arm64_ventura.bottle.tar.gz is relocatable...
-./macaulay2--1.21_2.arm64_ventura.bottle.tar.gz
-  bottle do
-    sha256 cellar: :any, arm64_ventura: "eb5ac622fbcc2a13895470b018557e53ad6c9c6d6e8150a47c358abeaab2edd5"
-  end
-```
-
 ### Bottling M2 for M1
 
 GitHub does not support building bottles for `arm64` architecture yet, so Macaulay2 bottles for M1 must be built by volunteers and uploaded manually. See [[Bottling M2]] for a guide.
