@@ -1,3 +1,13 @@
+### Installing M2 on M1
+
+The first thing to try is the standard `brew install Macaulay2/tap/M2`. If that fails, first try:
+```
+brew remove gfan
+brew install --build-bottle gfan
+brew install --build-bottle M2
+```
+If that succeeds, please comment [here](https://github.com/Macaulay2/homebrew-tap/issues/174) that this worked for you.
+
 ### Bottling M2 for M1
 
 GitHub does not support building bottles for `arm64` architecture yet, so Macaulay2 bottles for M1 must be built by volunteers and uploaded manually. See [[Bottling M2]] for a guide.
