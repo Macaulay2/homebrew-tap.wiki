@@ -44,3 +44,19 @@ brew remove M2
 brew remove --ignore-dependencies `brew deps M2 | grep macaulay2`
 brew install M2
 ```
+
+### Building the `macaulay2-common` bottle
+
+Get the location of a recent `macaulay2` bottle:
+```
+$ curl --request GET -H'Authorization: Bearer QQ==' https://ghcr.io/v2/macaulay2/tap/macaulay2/blobs/sha256:291a38fff0ca8431a44b2f0a153d3c41b8b88d049b6e73e5206d28e4c435b458 --head
+
+HTTP/2 307 
+content-length: 0
+content-type: application/vnd.oci.image.layer.v1.tar+gzip
+docker-distribution-api-version: registry/2.0
+location: https://pkg-containers.githubusercontent.com/ghcr1/blobs/sha256:291a38fff0ca8431a44b2f0a153d3c41b8b88d049b6e73e5206d28e4c435b458?se=2024-07-17T23%3A35%3A00Z&sig=dJwipWJQsnSEG4rkFi9b87olzkkspJTlqVKUgKJ7InY%3D&sp=r&spr=https&sr=b&sv=2019-12-12
+date: Wed, 17 Jul 2024 23:29:50 GMT
+x-github-request-id: C2E4:375B22:156AECA:161286A:669853EE
+```
+Use this to update the content of `macaulay2-common.rb`.
