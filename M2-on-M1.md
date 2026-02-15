@@ -29,7 +29,7 @@ You can also use brew to build the dependencies when compiling Macaulay2 from so
 ```
 brew tap macaulay2/tap
 brew install $(brew deps --1 --include-build macaulay2/tap/M2)
-deps=libomp;boost;$(brew deps --1 --include-optional macaulay2/tap/M2 | tr '\n' ';')
+deps="libomp;boost;$(brew deps --1 --include-optional macaulay2/tap/M2 | tr '\n' ';')"
 paths=`brew --prefix`/opt/${deps//;/;`brew --prefix`/opt/}
 
 git clone https://github.com/Macaulay2/M2.git
