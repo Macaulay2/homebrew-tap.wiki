@@ -14,9 +14,11 @@ You can find the list of unbottled dependencies with:
 brew unbottled --tag=sonoma M2
 brew unbottled --tag=arm64_sonoma M2
 ```
-Also see [339](https://github.com/Macaulay2/homebrew-tap/issues/339)
+Also see: [339](https://github.com/Macaulay2/homebrew-tap/issues/339)
 
-### Bottling all libraries
+It is also possible to use `brew dispatch-build-bottle` to build a bottle on GitHub.
+
+### Bottling all libraries locally
 
 To make the bottle available for use by others, it needs to be uploaded in a repository and linked to inside the corresponding formula.
 
