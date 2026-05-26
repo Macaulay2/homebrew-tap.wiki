@@ -31,6 +31,9 @@ for i in $PROGRAMS; do
     brew bottle --no-rebuild $i
 done
 ```
+
+**Warning: the rest is likely outdated.**
+
 1. Open the list of [releases](https://github.com/Macaulay2/homebrew-tap/releases)
 2. Search for the program, e.g. `normaliz`, and click to edit the most recent release
 3. Upload the correpsonding bottled archive in the release
@@ -54,6 +57,8 @@ brew install M2
 ```
 
 ### Building the `macaulay2-common` bottle
+
+**Warning: this is likely outdated.**
 
 Get the location of a recent `macaulay2` bottle:
 ```
