@@ -7,8 +7,14 @@ brew uninstall --ignore-dependencies PROGRAM
 brew install --build-bottle PROGRAM
 brew bottle --no-rebuild PROGRAM
 ```
-
 Also see: [142](https://github.com/Macaulay2/homebrew-tap/issues/142)
+
+You can find the list of unbottled dependencies with:
+```
+brew unbottled --tag=sonoma M2
+brew unbottled --tag=arm64_sonoma M2
+```
+Also see [339](https://github.com/Macaulay2/homebrew-tap/issues/339)
 
 ### Bottling all libraries
 
