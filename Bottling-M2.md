@@ -1,3 +1,7 @@
+### Bottling M2 (for contributing to this tap)
+
+GitHub no longer supports building bottles for Intel's x86 architecture, so Macaulay2 bottles for Intel must be built by volunteers and uploaded manually.
+
 ### Bottling an individual formula
 
 You can build and bottle a package with the following commands:
@@ -20,11 +24,11 @@ It is also possible to use `brew dispatch-build-bottle` to build a bottle on Git
 
 ### Bottling all libraries locally
 
-To make the bottle available for use by others, it needs to be uploaded in a repository and linked to inside the corresponding formula.
+To make the bottle available for use by others, it needs to be uploaded and linked in the corresponding formula.
 
 0. Build all the necessary bottles
 ```
-PROGRAMS="`brew deps M2 | grep macaulay2`"
+PROGRAMS=`brew unbottled M2 | grep unbottled | cut -d':' -f3`
 for i in $PROGRAMS; do
     brew uninstall --ignore-dependencies $i
     brew install --build-bottle $i
@@ -32,20 +36,7 @@ for i in $PROGRAMS; do
 done
 ```
 
-**Warning: the rest is likely outdated.**
-
-1. Open the list of [releases](https://github.com/Macaulay2/homebrew-tap/releases)
-2. Search for the program, e.g. `normaliz`, and click to edit the most recent release
-3. Upload the correpsonding bottled archive in the release
-4. Rename the filename to match the other bottles (i.e. remove extra `-` or `.1` in the extension)
-5. Save the release
-6. Push the formulas
-```
-cd $(brew --repo macaulay2/tap)
-git push
-```
-
-You may need to set up a fork and make a pull request to for the last step.
+**TODO:** add instructions for uploading and linking the bottles.
 
 ### Testing the bottle
 
