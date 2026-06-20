@@ -1,6 +1,6 @@
 ### Building M2 (using dependencies from Homebrew)
 
-#### Building M2 from git repository
+#### From the [git repository](https://github.com/Macaulay2/M2)
 
 You can use brew to install every build dependency when compiling Macaulay2 from source.
 ```
@@ -25,7 +25,7 @@ Possibly relevant issues:
 - [#67](https://github.com/Macaulay2/homebrew-tap/issues/67)
 - [#69](https://github.com/Macaulay2/homebrew-tap/issues/69)
 
-#### Building M2 from brew formula
+#### From the [Homebrew formula](https://github.com/Macaulay2/homebrew-tap/blob/main/Formula/macaulay2.rb)
 
 If you are having issues with slow brew builds from source or errors while generating the documentation, you can instead try building the upstream version of Macaulay2 with:
 ```
