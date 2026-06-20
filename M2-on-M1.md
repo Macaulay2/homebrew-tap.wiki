@@ -27,9 +27,10 @@ brew install macaulay2-common
 
 You can also use brew to build the dependencies when compiling Macaulay2 from source.
 ```
-brew tap macaulay2/tap
-brew install $(brew deps --1 --include-build macaulay2/tap/M2)
-deps="libomp;boost;$(brew deps --1 --include-optional macaulay2/tap/M2 | tr '\n' ';')"
+brew tap Macaulay2/tap
+brew trust Macaulay2/tap
+brew install $(brew deps --1 --include-build Macaulay2/tap/M2)
+deps="libomp;boost;$(brew deps --1 --include-optional Macaulay2/tap/M2 | tr '\n' ';')"
 paths=`brew --prefix`/opt/${deps//;/;`brew --prefix`/opt/}
 
 git clone https://github.com/Macaulay2/M2.git
