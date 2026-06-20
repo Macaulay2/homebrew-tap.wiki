@@ -30,18 +30,18 @@ You can also use brew to build the dependencies when compiling Macaulay2 from so
 brew tap Macaulay2/tap
 brew trust Macaulay2/tap
 brew install $(brew deps --1 --include-build Macaulay2/tap/M2)
-deps="libomp;boost;$(brew deps --1 --include-optional Macaulay2/tap/M2 | tr '\n' ';')"
-paths=`brew --prefix`/opt/${deps//;/;`brew --prefix`/opt/}
 
-git clone https://github.com/Macaulay2/M2.git
-cmake -GNinja -S M2/M2 -B M2/M2/BUILD/build \
+OPT_PREFIX=$(brew deps --1 --include-build macaulay2/tap/M2 | \
+	cut -d'/' -f-1 | sed "s|^|$HOMEBREW_PREFIX/opt/|" | paste -sd';' -)
+
+cd M2/BUILD/build
+cmake -GNinja -S ../.. -B . \
       -DBUILD_NATIVE=OFF \
-      -DCMAKE_PREFIX_PATH=$paths \
+      -DCMAKE_PREFIX_PATH=$OPT_PREFIX \
       -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_INSTALL_PREFIX=/usr
 
-cd M2/M2/BUILD/build
-ninja
+ninja M2-core
 ```
 
 Possibly relevant issues:
