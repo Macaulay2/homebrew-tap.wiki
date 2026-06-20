@@ -29,7 +29,7 @@ You can also use brew to build the dependencies when compiling Macaulay2 from so
 ```
 brew tap Macaulay2/tap
 brew trust Macaulay2/tap
-brew install $(brew deps --1 --include-build Macaulay2/tap/M2)
+brew install ccache $(brew deps --1 --include-build Macaulay2/tap/M2)
 
 OPT_PREFIX=$(brew deps --1 --include-build macaulay2/tap/M2 | \
 	cut -d'/' -f-1 | sed "s|^|$HOMEBREW_PREFIX/opt/|" | paste -sd';' -)
