@@ -10,7 +10,9 @@ brew install ccache $(brew deps --1 --include-build Macaulay2/tap/M2)
 
 OPT_PREFIX=$(brew deps --1 --include-build macaulay2/tap/M2 | \
 	cut -d'/' -f-1 | sed "s|^|$HOMEBREW_PREFIX/opt/|" | paste -sd';' -)
-
+```
+Then, from the top directory of the git repository, run:
+```bash
 cd M2/BUILD/build
 cmake -GNinja -S ../.. -B . \
       -DBUILD_NATIVE=OFF \
