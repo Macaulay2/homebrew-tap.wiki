@@ -2,8 +2,8 @@
 
 #### From the [git repository](https://github.com/Macaulay2/M2)
 
-You can use brew to install every build dependency when compiling Macaulay2 from source.
-```
+If Macaulay2 is bottled on Homebrew for your platform, you can reduce the compilation time by installing dependencies from Homebrew when compiling Macaulay2 from source.
+```bash
 brew tap Macaulay2/tap
 brew trust Macaulay2/tap
 brew install ccache $(brew deps --1 --include-build Macaulay2/tap/M2)
