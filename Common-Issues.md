@@ -6,17 +6,17 @@ It's preferred that you also open an issue (or at least comment on an existing i
 cd $(brew --repo macaulay2/tap)
 git show --summary
 ```
-2. If the date shown is very old, in the same directory try resetting the repository:
+If the date shown is very old, in the same directory try resetting the repository:
 ```
 git fetch origin
 git reset --hard origin/main
 ```
-3. Try reinstalling factory:
+2. Try reinstalling factory:
 ```
 brew remove factory
 brew install Macaulay2/tap/factory
 ```
-4. Try rebuilding gfan and normaliz:
+3. Try rebuilding gfan and normaliz:
 ```
 brew remove gfan normaliz
 brew install --build-bottle gfan normaliz
