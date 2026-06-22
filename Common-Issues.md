@@ -11,12 +11,17 @@ If the date shown is very old, in the same directory try resetting the repositor
 git fetch origin
 git reset --hard origin/main
 ```
-2. Try reinstalling gfan and normaliz:
+2. Try reinstalling factory:
+```
+brew remove factory
+brew install Macaulay2/tap/factory
+```
+3. Try rebuilding gfan and normaliz:
 ```
 brew remove gfan normaliz
 brew install --build-bottle gfan normaliz
 ```
-3. If still no luck, try building the development version:
+4. If still no luck, try building the development version:
 ```
 brew install --head M2
 brew install macaulay2-common
