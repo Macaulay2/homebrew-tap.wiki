@@ -27,6 +27,9 @@ If you would rather not disturb your own Homebrew installation, there is a
 [Docker environment](https://github.com/Macaulay2/M2/tree/master/M2/BUILD/docker/brew)
 in the M2 repository for testing formulae in isolation.
 
+If your change does not touch `version`, decide whether it needs a `revision`;
+see [below](#bumping-the-revision).
+
 ## 2. Open the pull request
 
 Push your branch and open a pull request against `main`. Pull requests from
@@ -96,3 +99,63 @@ afterwards (unless the pull request came from a fork).
 If the label produces no bottle commits, check the `brew pr-pull` run for
 errors. One thing to rule out is a pull request old enough that its bottle
 artifacts have expired; if so, push a commit to rebuild them and relabel.
+
+## Bumping the revision
+
+`revision` is Homebrew's way of saying "same upstream version, but what we
+install has changed, so everyone needs to reinstall." Bumping it forces a
+recompile for people who already have the formula installed.
+
+If you are coming from Debian, note that the rule is *not* the same. A Debian
+package needs a new version string for every packaging change, so the revision
+goes up whether or not the built artifact differs. Homebrew's `revision` is
+narrower: it exists to trigger reinstalls, so a change that nobody needs to
+reinstall for gets no revision at all. Most formula pull requests carry none.
+
+**The test is: would a user who already has this installed get something
+different, or wrong, if they did not reinstall?**
+
+### Bump it when
+
+- **You are rebuilding against a new version of a dependency.** This is far and
+  away the most common case in this tap — a library bumps its soname and every
+  dependent has to be relinked. Almost every revision in our history is this:
+  `Bump normaliz revision (rebuild against flint 3.4.0)`,
+  `Bump factory 4.4.1 revision to 1 (rebuild against ntl 11.6.0)`,
+  `Bump normaliz revision to 3 (rebuild against nauty 2.9.1)`.
+- **You change a patch, a build flag, or the install layout** in a way that
+  changes the installed files.
+- **You are fixing a security issue** and upstream has not made a release.
+
+### Leave it alone when
+
+- **You are bumping `version`.** A new version supersedes the revision, so the
+  `revision` line should be *deleted*, not incremented. `brew bump-formula-pr`
+  does this for you. This is the single biggest difference from Debian: the
+  counter resets to nothing rather than carrying on upward.
+- **Nothing installed changes** — edits to `desc`, `homepage`, `test do`,
+  `livecheck`, comments, or style fixes. There is nothing for a user to
+  reinstall.
+- **You add or remove a build-only dependency** that leaves the output
+  identical.
+
+An absent `revision` line means revision 0, so the first bump is
+`revision 1`. `brew bump-revision <formula>` will make the edit for you.
+
+### `revision` is not `rebuild`
+
+`rebuild`, which appears inside the `bottle do` block, is a different counter
+and not yours to edit: it means "same formula, freshly built bottle," and CI
+manages it. Bumping `revision` changes the formula and so rebuilds every
+platform's bottle; bumping `rebuild` replaces bottles without the formula
+having changed at all.
+
+### Do not bump a revision just to get a bottle built
+
+Bumping `revision` used to be the only way to make CI produce a bottle for a
+platform that was missing one — hence old commits like
+`Bump givaro 4.2.1 revision to 1 (build tahoe bottle)`. That is no longer
+necessary, and it forces every *other* platform to rebuild too. To add a
+missing bottle for one platform, use the dispatch workflow described in
+[[Bottling M2]], which adds it without touching the formula's version or
+revision.
