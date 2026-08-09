@@ -152,10 +152,15 @@ having changed at all.
 
 ### Do not bump a revision just to get a bottle built
 
-Bumping `revision` used to be the only way to make CI produce a bottle for a
-platform that was missing one — hence old commits like
-`Bump givaro 4.2.1 revision to 1 (build tahoe bottle)`. That is no longer
-necessary, and it forces every *other* platform to rebuild too. To add a
-missing bottle for one platform, use the dispatch workflow described in
-[[Bottling M2]], which adds it without touching the formula's version or
+A missing bottle is not a reason to bump `revision`. Nothing about what gets
+installed has changed, so nobody needs to reinstall — and bumping it forces
+every *other* platform to rebuild as well, just to add the one that was
+missing.
+
+Use the dispatch workflow described in [[Bottling M2]] instead: it adds a
+bottle for a single platform without touching the formula's version or
 revision.
+
+The history does contain revision bumps made for exactly this reason, such as
+`Bump givaro 4.2.1 revision to 1 (build tahoe bottle)`. They are not a pattern
+to follow.
