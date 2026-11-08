@@ -1,9 +1,8 @@
 # Bottling M2
 
 Bottles for this tap are built by GitHub Actions and stored on the GitHub
-Container Registry at `ghcr.io/v2/macaulay2/tap` — that URL is the `--root-url`
-passed to `brew test-bot`, `brew bottle`, and `brew pr-upload` throughout our
-workflows.
+Container Registry at `ghcr.io/v2/macaulay2/tap`. That URL is the `--root-url`
+our workflows pass to `brew test-bot` and `brew pr-upload`.
 
 **If you are changing a formula, you do not need this page.** Bottles for every
 platform are built and published as part of reviewing your pull request; see
