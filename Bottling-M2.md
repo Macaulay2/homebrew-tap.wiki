@@ -15,14 +15,15 @@ To download a bottle tarball for inspection, see
 
 ## Which platforms are bottled
 
-GitHub-hosted runners now cover both architectures on all three supported macOS
-versions, plus Linux:
+GitHub-hosted runners cover arm64 on all three supported macOS versions, plus
+Linux on both architectures:
 
-| macOS | arm64 |
-| --- | --- |
-| Sequoia (15) | `macos-15` |
-| Tahoe (26) | `macos-26` |
-| Golden Gate (27) | `xcode-27` |
+| OS | arm64 | x86_64 |
+| --- | --- | --- |
+| macOS Sequoia (15) | `macos-15` | ❌ |
+| macOS Tahoe (26) | `macos-26` | ❌ |
+| macOS Golden Gate (27) | `xcode-27` | ❌ |
+| Linux | `ubuntu-24.04-arm` | `ubuntu-latest` |
 
 ## Building a bottle for chosen platforms
 
