@@ -134,8 +134,9 @@ other.
 
 CI covers every platform the tap ships, so this is a fallback: for debugging a
 build failure you cannot reproduce from logs, or for a platform no runner
-offers. Bottles built this way still have to get to ghcr somehow, and the
-supported route for that is the dispatch workflow above.
+offers. Bottles built this way are for local use only: nothing uploads them to
+ghcr. To publish a bottle, use the dispatch workflow above, which builds its
+own.
 
 Build and bottle a single formula:
 
