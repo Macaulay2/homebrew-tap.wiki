@@ -18,48 +18,16 @@ To download a bottle tarball for inspection, see
 GitHub-hosted runners now cover both architectures on all three supported macOS
 versions, plus Linux:
 
-| macOS | arm64 | x86_64 |
-| --- | --- | --- |
-| Sonoma (14) | `macos-14` | `macos-14-large` |
-| Sequoia (15) | `macos-15` | `macos-15-intel` |
-| Tahoe (26) | `macos-26` | `macos-26-intel` |
-
-Intel bottles are built by CI like every other platform. (An older version of
-this page said Intel bottles had to be built by volunteers and uploaded by
-hand; that has not been true since GitHub began offering Intel runners again.)
-
-Pull request CI uses all of these except `macos-26-intel`; Intel Tahoe users
-are served by the Intel Sequoia bottle, which Homebrew pours for them. A
-`macos-26-intel` bottle can still be built on demand with the dispatch workflow
-below.
-
-### The one Intel wrinkle
-
-`brew test-bot` refuses to bottle a formula unless every one of its build and
-runtime dependencies already has a bottle for *this exact* OS tag — see
-`build_bottle?` in homebrew-test-bot's `lib/tests/formulae.rb`. homebrew-core
-builds its x86_64 macOS bottles on Sonoma, so almost nothing carries a
-`sequoia` (x86_64) tag, and on `macos-15-intel` test-bot therefore skips nearly
-every formula in this tap — `fflas-ffpack`, for instance, on account of
-`libomp`. Worse, test-bot exits 0 when it skips, so the job goes green having
-built nothing.
-
-Homebrew is perfectly happy to pour an older-OS bottle at install time, and
-`brew bottle` has no such restriction, so both `tests.yml` and
-`dispatch-build-bottle.yml` drive `brew install --build-bottle` and
-`brew bottle` directly on that runner, bypassing the policy check. The result
-is a Sequoia bottle built against the same Sonoma dependencies every Intel
-Sequoia user already has installed — and it serves Intel Tahoe users too, via
-the same older-bottle fallback.
-
-Both workflows also fail loudly now if a step finishes without producing a
-`*.bottle.json`, rather than silently reporting success.
+| macOS | arm64 |
+| --- | --- |
+| Sequoia (15) | `macos-15` |
+| Tahoe (26) | `macos-26` |
+| Golden Gate (27) | `xcode-27` |
 
 ## Building a bottle for chosen platforms
 
 Use **Dispatch build bottle** when a formula is already on `main` and you need
-a bottle for a platform it does not have yet — backfilling `macos-15-intel`
-after the fact, say, or adding a newly supported OS version. It adds bottles
+a bottle for a platform it does not have yet, e.g., for adding a newly supported OS version. It adds bottles
 without touching the ones that already exist.
 
 > Requires write access to the repository. GitHub only shows the **Run
@@ -83,12 +51,9 @@ The `runner` values are short keys, not runner labels:
 
 | `runner` | Runs on | Platform |
 | --- | --- | --- |
-| `14` | `macos-14-large` | Sonoma x86_64 |
-| `14-arm64` | `macos-14` | Sonoma arm64 |
-| `15` | `macos-15-intel` | Sequoia x86_64 |
 | `15-arm64` | `macos-15` | Sequoia arm64 |
-| `26` | `macos-26-intel` | Tahoe x86_64 |
 | `26-arm64` | `macos-26` | Tahoe arm64 |
+| `27-arm64` | `xcode-27` | Golden Gate arm64 |
 
 Anything beginning `ubuntu-` or `linux-self-hosted-` is taken as a Linux runner
 label and used as-is, inside the `ghcr.io/homebrew/brew:main` container.
