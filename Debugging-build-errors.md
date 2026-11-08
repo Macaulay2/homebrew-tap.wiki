@@ -11,7 +11,7 @@ One sec, cleaning up...
 Navigate to the build directory inside the temporary directory:
 ```
 cd /tmp/macaulay2-20231110-1218252-1y8ibl7
-cd M2-release-1.22/M2/BUILD/build-brew/
+cd M2-release-*/M2/BUILD/build-brew/
 ```
 Now you can use `cmake` and `ninja` to continue the build manually and see where the failure occurs:
 ```
