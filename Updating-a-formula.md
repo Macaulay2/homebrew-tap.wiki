@@ -25,7 +25,7 @@ brew install --verbose --build-bottle Macaulay2/tap/<formula>
 ```
 
 If you would rather not disturb your own Homebrew installation, there is a
-[Docker environment](https://github.com/Macaulay2/M2/tree/master/M2/BUILD/docker/brew)
+[Docker environment](https://github.com/Macaulay2/M2/tree/stable/M2/BUILD/docker/brew)
 in the M2 repository for testing formulae in isolation.
 
 If your change does not touch `version`, decide whether it needs a `revision`;
