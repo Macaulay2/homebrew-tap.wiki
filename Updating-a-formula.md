@@ -6,7 +6,8 @@ part of reviewing your pull request, so there is nothing to build or upload by
 hand.
 
 If instead you need a bottle for a single platform on a formula that is already
-released — backfilling Intel, say — see [[Bottling M2]].
+released, for example when adding a newly supported macOS version, see
+[[Bottling M2]].
 
 ## 1. Before you open a pull request
 
