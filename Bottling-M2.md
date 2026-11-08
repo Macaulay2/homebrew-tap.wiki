@@ -58,7 +58,7 @@ The `runner` values are short keys, not runner labels:
 Anything beginning `ubuntu-` or `linux-self-hosted-` is taken as a Linux runner
 label and used as-is, inside the `ghcr.io/homebrew/brew:main` container.
 
-So to build an Intel Sequoia bottle of `fflas-ffpack`, that is `runner: 15`,
+So to build a Golden Gate bottle of `fflas-ffpack`, that is `runner: 27-arm64`,
 `formula: fflas-ffpack`.
 
 Before building anything, the workflow checks whether the formula already has a
