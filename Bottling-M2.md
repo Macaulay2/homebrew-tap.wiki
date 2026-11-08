@@ -116,9 +116,15 @@ formula is currently bottled for and rebuilds exactly those.
 | `upload` | no | `false` | Whether to publish the rebuilt bottles. |
 | `fail-fast` | no | `true` | Whether one platform failing cancels the rest. Set to `false` when you expect trouble and want to see all of it at once. |
 
-With `upload: true` it uploads the rebuilt bottles, opens a pull request
-labelled `CI-published-bottle-commits` carrying your `reason`, approves it,
-enables automerge, and waits for the merge before releasing its lock.
+With `upload: true` it uploads the rebuilt bottles, pushes the bottle commit to
+a branch named `<your-username>/dispatch/<formula>/<run-id>`, and opens a pull
+request with your `reason` in its body and you as reviewer. Unlike **Dispatch
+build bottle**, it rewrites the whole `bottle do` block with a bumped
+`rebuild`; every tag that was there before should still be there. As above, if
+opening the pull request fails, the run summary links to a compare view.
+
+Merge it yourself with the ordinary merge button. **Do not label it
+`pr-pull`**, for the same reason as above.
 
 Both dispatch workflows share the concurrency key `bottle-<formula>`, so a
 rebottle and a build-bottle run for the same formula will never race each
