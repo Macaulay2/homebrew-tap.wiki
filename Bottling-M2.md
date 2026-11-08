@@ -145,9 +145,10 @@ To find which of Macaulay2's dependencies lack a bottle for a given tag:
 
 ```
 brew unbottled --tag=arm64_sequoia M2
-brew unbottled --tag=sequoia M2
 brew unbottled --tag=arm64_tahoe M2
+brew unbottled --tag=arm64_golden_gate M2
 brew unbottled --tag=x86_64_linux M2
+brew unbottled --tag=arm64_linux M2
 ```
 
 See also [#339](https://github.com/Macaulay2/homebrew-tap/issues/339).
