@@ -39,16 +39,19 @@ forks are fine.
 
 The `brew test-bot` workflow
 ([`.github/workflows/tests.yml`](https://github.com/Macaulay2/homebrew-tap/blob/main/.github/workflows/tests.yml))
-runs on six runners:
+runs on five runners:
 
 | Runner | Platform |
 | --- | --- |
 | `ubuntu-latest` | Linux x86_64 |
-| `macos-14` | Sonoma arm64 |
-| `macos-14-large` | Sonoma x86_64 |
+| `ubuntu-24.04-arm` | Linux arm64 |
 | `macos-15` | Sequoia arm64 |
-| `macos-15-intel` | Sequoia x86_64 |
 | `macos-26` | Tahoe arm64 |
+| `xcode-27` | Golden Gate arm64 |
+
+Both Linux jobs run inside Homebrew's `ghcr.io/homebrew/brew:main` container,
+the same image homebrew-core builds its Linux bottles in, so our bottles run on
+the same Linux systems as core's.
 
 The matrix is `fail-fast: false`, so one platform failing does not cancel the
 others — read every leg before concluding anything.
