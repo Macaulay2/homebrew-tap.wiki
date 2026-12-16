@@ -88,8 +88,8 @@ the pull request from yourself.
 Review it: you should see **exactly one added `sha256` line**, with `rebuild`
 and every other checksum untouched. Then merge it normally.
 
-> **Do not label that pull request `pr-pull`.** `publish.yml` runs `brew
-> pr-pull` *without* `--keep-old`, which regenerates the entire `bottle do`
+> **Do not run `publish.yml` on that pull request.** It runs `brew pr-pull`
+> *without* `--keep-old`, which regenerates the entire `bottle do`
 > block from the artifacts of that pull request — and a dispatch branch has
 > none, so you would lose the bottles for every other platform. `--keep-old` is
 > the whole point of this workflow; the ordinary merge button is the right one
@@ -122,8 +122,8 @@ build bottle**, it rewrites the whole `bottle do` block with a bumped
 `rebuild`; every tag that was there before should still be there. As above, if
 opening the pull request fails, the run summary links to a compare view.
 
-Merge it yourself with the ordinary merge button. **Do not label it
-`pr-pull`**, for the same reason as above.
+Merge it yourself with the ordinary merge button. **Do not run `publish.yml`
+on it**, for the same reason as above.
 
 Both dispatch workflows share the concurrency key `bottle-<formula>`, so a
 rebottle and a build-bottle run for the same formula will never race each

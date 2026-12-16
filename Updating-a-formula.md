@@ -84,14 +84,26 @@ Push another commit to rerun. See [[Debugging build errors]] and
 
 ## 4. Publishing the bottles
 
-**Once every check is green, a maintainer applies the `pr-pull` label.**
-Applying the label is what publishes the bottles; only someone with write
+**Once every check is green, a maintainer runs the
+[`brew pr-pull`](https://github.com/Macaulay2/homebrew-tap/actions/workflows/publish.yml)
+workflow.** Running it is what publishes the bottles; only someone with write
 access to the repository can do it, so if you are contributing from a fork, ask
 in the pull request.
 
-The label triggers
+Start it from the Actions tab (**brew pr-pull** → **Run workflow**) with the
+pull request number and, optionally, the head commit SHA you expect the pull
+request to have, or from the command line:
+
+```
+gh workflow run publish.yml --repo Macaulay2/homebrew-tap -f pull_request=<number> [-f head_sha=<sha>]
+```
+
+If you give `head_sha`, `brew pr-pull` refuses to publish when the pull request
+has moved on to a different commit since you checked it.
+
+The workflow,
 [`.github/workflows/publish.yml`](https://github.com/Macaulay2/homebrew-tap/blob/main/.github/workflows/publish.yml),
-which runs `brew pr-pull` to download the bottle artifacts from your run, push
+runs `brew pr-pull` to download the bottle artifacts from your run, push
 the bottles to `ghcr.io/v2/macaulay2/tap`, add the `bottle do` block to the
 formula, and push the commits directly to `main`. Your branch is deleted
 afterwards (unless the pull request came from a fork).
@@ -100,9 +112,10 @@ afterwards (unless the pull request came from a fork).
 > the pull request closes as a result. Merging it by hand publishes no bottles,
 > and leaves the formula pointing at bottles that do not exist.
 
-If the label produces no bottle commits, check the `brew pr-pull` run for
+If the workflow produces no bottle commits, check the `brew pr-pull` run for
 errors. One thing to rule out is a pull request old enough that its bottle
-artifacts have expired; if so, push a commit to rebuild them and relabel.
+artifacts have expired; if so, push a commit to rebuild them and run the
+workflow again.
 
 ## Bumping the revision
 
